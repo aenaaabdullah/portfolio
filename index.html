@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <style>
+    /* General Styles */
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f4;
+    }
+
+    .container {
+      width: 80%;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1, h2 {
+      color: #333;
+    }
+
+    p {
+      color: #555;
+    }
+
+    /* Header Section */
+    header {
+      background-color: #333;
+      color: white;
+      padding: 50px 0;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3em;
+      margin: 0;
+    }
+
+    header p {
+      font-size: 1.2em;
+    }
+
+    /* About Section */
+    #about {
+      background-color: #fff;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    #about h2 {
+      font-size: 2.5em;
+    }
+
+    /* Work Experience Section */
+    #work-experience {
+      background-color: #fafafa;
+      padding: 40px 0;
+    }
+
+    #work-experience h2 {
+      font-size: 2.5em;
+      text-align: center;
+    }
+
+    .job {
+      background-color: #fff;
+      margin: 20px 0;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .job h3 {
+      color: #333;
+    }
+
+    .job p {
+      color: #666;
+    }
+
+    /* Skills Section */
+    #skills {
+      background-color: #fff;
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    #skills h2 {
+      font-size: 2.5em;
+    }
+
+    #skills ul {
+      list-style-type: none;
+      padding: 0;
+    }
+
+    #skills ul li {
+      display: inline-block;
+      background-color: #333;
+      color: white;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 20px;
+      font-size: 1.2em;
+    }
+
+    /* Contact Section */
+    #contact {
+      background-color: #fafafa;
+      padding: 40px 0;
+    }
+
+    #contact h2 {
+      font-size: 2.5em;
+      text-align: center;
+    }
+
+    #contact form {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    #contact form label {
+      font-size: 1.2em;
+      margin-bottom: 5px;
+    }
+
+    #contact form input,
+    #contact form textarea {
+      width: 60%;
+      padding: 10px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    #contact form button {
+      background-color: #333;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #contact form button:hover {
+      background-color: #555;
+    }
+
+    #form-status {
+      text-align: center;
+      font-size: 1.2em;
+      margin-top: 10px;
+      color: #28a745;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section -->
+  <header>
+    <div class="container">
+      <h1>My Portfolio</h1>
+      <p>Welcome to my personal website showcasing my work experience and skills.</p>
+    </div>
+  </header>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2>About Me</h2>
+      <p>Hello! I'm a web developer with a passion for creating stunning websites. I specialize in front-end development with a focus on clean, modern designs.</p>
+      <p>I have experience in HTML, CSS, JavaScript, and some back-end technologies like Node.js.</p>
+    </div>
+  </section>
+
+  <!-- Work Experience Section -->
+  <section id="work-experience">
+    <div class="container">
+      <h2>Work Experience</h2>
+      <div class="job">
+        <h3>Frontend Developer at Dummy Company</h3>
+        <p><strong>July 2021 - Present</strong></p>
+        <p>Worked on various web development projects, improving user experience and performance.</p>
+      </div>
+      <div class="job">
+        <h3>Junior Web Developer at Sample Corp</h3>
+        <p><strong>January 2020 - June 2021</strong></p>
+        <p>Assisted in developing websites and applications, focusing on front-end technologies like React.js and Angular.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills">
+    <div class="container">
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>React.js</li>
+        <li>Node.js</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Me</h2>
+      <form id="contact-form">
+        <label for="name">Your Name:</label>
+        <input type="text" id="name" name="name" required>
+        
+        <label for="email">Your Email:</label>
+        <input type="email" id="email" name="email" required>
+        
+        <label for="message">Your Message:</label>
+        <textarea id="message" name="message" required></textarea>
+        
+        <button type="submit">Send Message</button>
+      </form>
+      <p id="form-status"></p>
+    </div>
+  </section>
+
+  <script>
+    // Handling the Contact Form Submission
+    document.getElementById("contact-form").addEventListener("submit", function(event) {
+      event.preventDefault(); // Prevent the form from submitting normally
+
+      // Collect form data
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const message = document.getElementById("message").value;
+
+      // Simple validation (you can add more complex validation here)
+      if (name === "" || email === "" || message === "") {
+        alert("Please fill in all the fields.");
+        return;
+      }
+
+      // Simulate form submission
+      document.getElementById("form-status").innerText = "Thank you for reaching out! Your message has been sent.";
+
+      // Clear the form after submission
+      document.getElementById("contact-form").reset();
+    });
+  </script>
+</body>
+</html>
